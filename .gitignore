@@ -1,0 +1,73 @@
+# =========================================================================
+# BACKEND / NODEJS / NESTJS
+# =========================================================================
+
+# Dependencias e Instalables
+/node_modules
+/.pnp
+.pnp.js
+
+# Compilación
+/dist
+/build
+*.tsbuildinfo
+
+# =========================================================================
+# ENTORNO Y VARIABLES DE CONFIGURACIÓN
+# =========================================================================
+
+.env
+.env.*
+!.env.example
+
+# =========================================================================
+# DOCKER Y BASES DE DATOS LOCALES
+# =========================================================================
+
+# Si en algún momento mapeas carpetas locales a los volúmenes, se ignoran:
+/postgres_data
+/pgdata
+/local_db_data
+*.db
+*.sqlite
+
+# =========================================================================
+# LOGS Y CACHÉS
+# =========================================================================
+
+# NodeJS y npm/yarn logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cachés locales
+.npm
+.eslintcache
+.cache
+
+# Testing de Cobertura
+/coverage
+.nyc_output
+*.lcov
+
+# =========================================================================
+# ARCHIVOS DE SISTEMA OPERATIVO Y Editores
+# =========================================================================
+
+# Mac
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# IDEs
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

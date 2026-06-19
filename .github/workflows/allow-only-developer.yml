@@ -1,0 +1,17 @@
+name: Allow only developer branch
+
+on:
+  pull_request:
+    branches:
+      - production
+
+jobs:
+  check-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check source branch
+        run: |
+          if [[ "${{ github.head_ref }}" != "developer" ]]; then
+            echo "❌ Only 'developer' can merge into production"
+            exit 1
+          fi

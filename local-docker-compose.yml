@@ -1,0 +1,44 @@
+services:
+  database:
+    image: postgres:16-alpine
+    container_name: triviago_postgres_db
+    restart: unless-stopped
+    ports:
+      - "5434:5432"
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: triviago_user_root
+      POSTGRES_PASSWORD: triviago_root123
+      POSTGRES_DB: triviago_db_local
+    volumes:
+      - local_db_data:/var/lib/postgresql/data
+      - ./src/database/schemas:/docker-entrypoint-initdb.d
+    networks:
+      - app_network
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: triviago_api_local
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    env_file:
+      - .env
+    depends_on:
+      - database
+    networks:
+      - app_network
+
+volumes:
+  local_db_data:
+    name: triviago_local_db_volume
+
+networks:
+  app_network:
+    driver: bridge

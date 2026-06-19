@@ -1,0 +1,16 @@
+# Importante no subir modulos y basura al construir imagenes Docker
+node_modules
+npm-debug.log
+dist
+
+# Entornos
+.env
+.env.*
+!.env.example
+
+# Docker y Git
+.git
+.gitignore
+.dockerignore
+Dockerfile*
+*docker-compose*
