@@ -5,9 +5,23 @@ import { AppModule } from './app.module';
 
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { ConfigService } from '@nestjs/config';
+import helmet from 'helmet';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
+
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: [`'self'`],
+          styleSrc: [`'self'`, `'unsafe-inline'`],
+          imgSrc: [`'self'`, 'data:', 'validator.swagger.io'],
+          scriptSrc: [`'self'`, `'unsafe-inline'`],
+        },
+      },
+    }),
+  );
 
   app.set(
     'trust proxy',
@@ -24,15 +38,15 @@ async function bootstrap() {
   );
 
   app.enableCors({
-    origin: parseCorsOrigins(configService.get<string>('CORS_ORIGINS')),
+    origin: parseCorsOrigins(configService.getOrThrow<string>('CORS_ORIGINS')),
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });
 
-  if (configService.get<string>('SWAGGER_ENABLED') === 'true') {
+  if (configService.getOrThrow<string>('SWAGGER_ENABLED') === 'true') {
     const config = new DocumentBuilder()
-      .setTitle('TriviaGO 2 Backend API')
-      .setDescription('Documentación de APIs y DTOs para los microservicios')
+      .setTitle('Recipes Backend API')
+      .setDescription('API para la aplicación gamificada de cocina Recipes')
       .setVersion('1.0')
       .addBearerAuth(
         { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
@@ -56,7 +70,6 @@ async function bootstrap() {
 
   const port = process.env.PORT || 3001;
   await app.listen(port, '0.0.0.0');
-  console.log(`[STARTUP] TriviaGO Backend is listening on port: ${port}`);
 }
 
 function parseCorsOrigins(origins?: string): string[] | boolean {

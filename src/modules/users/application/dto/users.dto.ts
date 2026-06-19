@@ -44,25 +44,3 @@ export class RegisterDto {
   firebaseToken: string;
 }
 
-export class MeDto extends OmitType(UserDto, [
-  'createdAt',
-  'firebaseUid',
-] as const) {
-  @Exclude()
-  declare createdAt: Date;
-
-  @Exclude()
-  declare firebaseUid: string;
-
-  @Expose()
-  @ApiProperty({ default: 100 })
-  declare totalPoints: number;
-
-  @Expose()
-  @ApiProperty({ default: 10 })
-  declare totalGames: number;
-
-  @Expose()
-  @ApiProperty({ default: 8 })
-  declare highscore: number;
-}

@@ -1,14 +1,12 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserEntity } from './domain/entities/user.entity';
-import { UserGameStatsViewEntity } from '../games/domain/entities/user-game-stats.view';
+
 import { UsersService } from './application/users.service';
-import { UsersController } from './infrastructure/controllers/users.controller';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([UserEntity, UserGameStatsViewEntity])],
+  imports: [TypeOrmModule.forFeature([UserEntity])],
   providers: [UsersService],
-  exports: [UsersService],
-  controllers: [UsersController],
+  exports: [UsersService]
 })
-export class UsersModule {}
+export class UsersModule { }

@@ -1,5 +1,5 @@
 {
-  "name": "trivia-go-backend",
+  "name": "recipes-backend",
   "version": "0.0.1",
   "description": "",
   "author": "",
@@ -35,6 +35,7 @@
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "firebase-admin": "^14.0.0",
+    "helmet": "^8.2.0",
     "paseto": "^3.1.4",
     "pg": "^8.20.0",
     "reflect-metadata": "^0.2.2",

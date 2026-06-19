@@ -10,9 +10,9 @@ import { getAuth } from 'firebase-admin/auth';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { UserEntity } from '../domain/entities/user.entity';
 import { EntityManager, Repository, DataSource } from 'typeorm';
-import { GetUserDto, MeDto, UserDto } from './dto/users.dto';
+import { GetUserDto, UserDto } from './dto/users.dto';
 import { plainToInstance } from 'class-transformer';
-import { UserGameStatsViewEntity } from 'src/modules/games/domain/entities/user-game-stats.view';
+
 
 @Injectable()
 export class UsersService {
@@ -78,29 +78,7 @@ export class UsersService {
     }
   }
 
-  async getUserWithGamesStats(id: string): Promise<MeDto> {
-    try {
-      const user = await this.usersEntity.findOne({ where: { id } });
-      if (!user) throw new NotFoundException('User not found');
 
-      const stats = await this.dataSource
-        .getRepository(UserGameStatsViewEntity)
-        .findOne({ where: { userId: id } });
-
-      const meData = {
-        ...user,
-        totalPoints: stats ? stats.totalPoints : 0,
-        totalGames: stats ? stats.totalGames : 0,
-        highscore: stats ? stats.highscore : 0,
-      };
-
-      return plainToInstance(MeDto, meData);
-    } catch (error: unknown) {
-      this.logger.error(error);
-      if (error instanceof NotFoundException) throw error;
-      throw new InternalServerErrorException('Error, cant get user');
-    }
-  }
 
   async findOneByFirebaseUid(firebaseUid: string): Promise<GetUserDto> {
     const dbClient = this.usersEntity;

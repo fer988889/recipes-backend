@@ -16,7 +16,7 @@ export class PasetoGuard implements CanActivate {
     private readonly tokenService: TokenService,
     private readonly reflector: Reflector,
     private readonly usersService: UsersService,
-  ) {}
+  ) { }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
@@ -29,12 +29,10 @@ export class PasetoGuard implements CanActivate {
     const token = this.extractTokenFromHeader(request);
     if (!token) throw new UnauthorizedException('Token not found');
 
-    //validate if peseto JWT is valid
     const payload = await this.tokenService.verifyToken(token);
     if (!payload || !this.isUuid(payload.userId))
       throw new UnauthorizedException('Invalid or expired token');
 
-    //validate if user exists or its active
     const user = await this.usersService.getById(payload.userId);
     if (!user) throw new UnauthorizedException('User not found');
 

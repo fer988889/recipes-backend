@@ -12,15 +12,15 @@ export const getDatabaseConfig = (
   database: configService.getOrThrow<string>('POSTGRES_DB'),
   autoLoadEntities: true,
   synchronize: false,
-  ssl: configService.get<string>('DB_SSL') === 'true',
+  ssl: configService.getOrThrow<string>('DB_SSL') === 'true',
   extra:
-    configService.get<string>('DB_SSL') === 'true'
+    configService.getOrThrow<string>('DB_SSL') === 'true'
       ? {
-          ssl: {
-            rejectUnauthorized:
-              configService.get<string>('DB_SSL_REJECT_UNAUTHORIZED') ===
-              'true',
-          },
-        }
+        ssl: {
+          rejectUnauthorized:
+            configService.getOrThrow<string>('DB_SSL_REJECT_UNAUTHORIZED') ===
+            'true',
+        },
+      }
       : {},
 });
